@@ -69,14 +69,15 @@ static Checkpoints::MapCheckpoints mapCheckpoints =
     (4000000, uint256("29fdaf42489ad9b1292bbdfcf71f343846f941c7f54283da0f87e215c4344259"))
     (4100000, uint256("367b5e764fc8eb18896e2be92a5d739a4c8d98f981b7b832e14ca1d7246381ad"))
     (4143878, uint256("74b9fa1633021073895003fb28e61b35a2abd43cf091265a7d5ab2aa4d540866")) // first block after a fork at 4143877
-    (4159094, uint256("2e2e9295a988faa5eff3d1901dd2e202546d94de5cbdac8033c3d6a26bc51504")); // first block after a fork at 4159093
+    (4159094, uint256("2e2e9295a988faa5eff3d1901dd2e202546d94de5cbdac8033c3d6a26bc51504")) // first block after a fork at 4159093
+    (4199903, uint256("e35e2ebb4ea50b37667de368e46ba0d065099b692ab2b67ee28f105b53e81986")); // first block after a fork at 4199902
 
 static const Checkpoints::CCheckpointData data = {
     &mapCheckpoints,
-    1793636262, // * UNIX timestamp of last checkpoint block
-    8385786,    // * total number of transactions between genesis and last checkpoint
-                 //   (estimated: block 4100000's tx=... count plus a coinbase and a
-                 //   coinstake per block since; only used for the progress estimate)
+    1796088321, // * UNIX timestamp of last checkpoint block
+    9101437,    // * total number of transactions between genesis and last checkpoint
+                 //   (estimated: block 4206819's tx=... count minus a coinbase and a
+                 //   coinstake per block back to 4199903; only used for the progress estimate)
     2880         // * estimated number of transactions per day after checkpoint
 };
 
