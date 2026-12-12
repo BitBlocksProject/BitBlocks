@@ -365,9 +365,12 @@ CBlockTemplate* CreateNewBlock(const CScript& scriptPubKeyIn, CWallet* pwallet, 
 
         // Compute final coinbase transaction.
         if (fProofOfStake) {
-            pblock->vtx[0].vin[0].scriptSig = CScript() << nHeight << OP_0;
-            // The miner doesn't run IncrementExtraNonce on PoS blocks, so the coinbase is
-            // final here
+            // Rebuild the coinbase rather than editing vtx[0] in place: CTransaction caches
+            // its hash, and a stale one gives a merkle root that only this node accepts.
+            // The miner doesn't run IncrementExtraNonce on PoS blocks, so it is final here
+            CMutableTransaction txCoinbase(pblock->vtx[0]);
+            txCoinbase.vin[0].scriptSig = CScript() << nHeight << OP_0;
+            pblock->vtx[0] = txCoinbase;
             pblock->hashMerkleRoot = pblock->BuildMerkleTree();
         } else if (!fProofOfStake) {
             txNew.vin[0].scriptSig = CScript() << nHeight << OP_0;
