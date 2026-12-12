@@ -162,6 +162,20 @@ extern bool fAlerts;
 extern bool fLargeWorkForkFound;
 extern bool fLargeWorkInvalidChainFound;
 
+/** Staking pauses after this many blocks in a row staked by this node with none from a peer (0 disables). */
+static const int DEFAULT_STAKE_ISOLATION_BLOCKS = 18;
+/** ...until a peer's block arrives or this many minutes pass without a new block. */
+static const int DEFAULT_STAKE_ISOLATION_WAIT = 30;
+/** How long the warning stays up after an up-to-date peer sent a block from a branch past the reorg limit. */
+static const int64_t DEEP_FORK_WARNING_TIME = 30 * 60;
+
+/**
+ * Why staking should not run right now, or an empty string: this node has staked
+ * every recent block itself and none came from a peer, a sign that it is cut off
+ * and building a branch of its own.
+ */
+std::string GetStakingPauseReason();
+
 extern unsigned int nStakeMinAge;
 extern int64_t nLastCoinStakeSearchInterval;
 extern int64_t nLastCoinStakeSearchTime;
