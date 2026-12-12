@@ -43,6 +43,10 @@ class thread_group;
 static const int PING_INTERVAL = 2 * 60;
 /** Time after which to disconnect, after waiting for a ping response (or inactivity). */
 static const int TIMEOUT_INTERVAL = 20 * 60;
+/** Time after which to disconnect a peer that doesn't answer a ping (in seconds). Pings go out every
+ *  PING_INTERVAL, so a connection that died silently is dropped in minutes and a working peer can take
+ *  its place, instead of leaving us without blocks for up to TIMEOUT_INTERVAL. */
+static const int PING_TIMEOUT_INTERVAL = 5 * 60;
 /** The maximum number of entries in an 'inv' protocol message */
 static const unsigned int MAX_INV_SZ = 50000;
 /** The maximum number of new addresses to accumulate before announcing. */

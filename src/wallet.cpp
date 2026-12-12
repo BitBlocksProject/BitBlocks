@@ -2491,35 +2491,20 @@ bool CWallet::CreateCoinStake(const CKeyStore& keystore, unsigned int nBits, int
     nReward = GetBlockValue(pIndex0->nHeight);
     nCredit += nReward;
 
-    CAmount nMinFee = 0;
-    while (true) {
-        // Set output amount
-        if (txNew.vout.size() == 3) {
-            txNew.vout[1].nValue = ((nCredit - nMinFee) / 2 / CENT) * CENT;
-            txNew.vout[2].nValue = nCredit - nMinFee - txNew.vout[1].nValue;
-        } else
-            txNew.vout[1].nValue = nCredit - nMinFee;
+    // Set output amount. A coinstake pays no fee: under PoS it would only be destroyed.
+    if (txNew.vout.size() == 3) {
+        txNew.vout[1].nValue = (nCredit / 2 / CENT) * CENT;
+        txNew.vout[2].nValue = nCredit - txNew.vout[1].nValue;
+    } else
+        txNew.vout[1].nValue = nCredit;
 
-        // Limit size
-        unsigned int nBytes = ::GetSerializeSize(txNew, SER_NETWORK, PROTOCOL_VERSION);
-        if (nBytes >= DEFAULT_BLOCK_MAX_SIZE / 5)
-            return error("CreateCoinStake : exceeded coinstake size limit");
-
-        CAmount nFeeNeeded = GetMinimumFee(nBytes, nTxConfirmTarget, mempool);
-
-        // Check enough fee is paid
-        if (nMinFee < nFeeNeeded) {
-            nMinFee = nFeeNeeded;
-            continue; // try signing again
-        } else {
-            if (fDebug)
-                LogPrintf("CreateCoinStake : fee for coinstake %s\n", FormatMoney(nMinFee).c_str());
-            break;
-        }
-    }
+    // Limit size
+    unsigned int nBytes = ::GetSerializeSize(txNew, SER_NETWORK, PROTOCOL_VERSION);
+    if (nBytes >= DEFAULT_BLOCK_MAX_SIZE / 5)
+        return error("CreateCoinStake : exceeded coinstake size limit");
 
     //Masternode payment
-    FillBlockPayee(txNew, nMinFee, true);
+    FillBlockPayee(txNew, 0, true);
 
     // Sign
     int nIn = 0;
@@ -3371,8 +3356,14 @@ void CWallet::AutoCombineDust()
         vCoins = it->second;
 
         //find masternode rewards that need to be combined
-        CCoinControl* coinControl = new CCoinControl();
+        CCoinControl coinControlObj;
+        CCoinControl* coinControl = &coinControlObj;
         CAmount nTotalRewardsValue = 0;
+        // Combine only as many inputs as fit in a standard transaction; the
+        // rest is picked up on the following blocks. Without a cap, an address
+        // with many small outputs builds a transaction that is too large and
+        // fails on every block.
+        unsigned int nTxSizeEstimate = 200; // version, locktime, counts and one output, with margin
         BOOST_FOREACH (const COutput& out, vCoins) {
             //no coins should get this far if they dont have proper maturity, this is double checking
             if (out.tx->IsCoinStake() && out.tx->GetDepthInMainChain() < COINBASE_MATURITY + 1)
@@ -3380,6 +3371,11 @@ void CWallet::AutoCombineDust()
 
             if (out.Value() > nAutoCombineThreshold * COIN)
                 continue;
+
+            // An input spending a P2PKH output takes up to 180 bytes; use 190 to be safe.
+            if (nTxSizeEstimate + 190 >= MAX_STANDARD_TX_SIZE)
+                break;
+            nTxSizeEstimate += 190;
 
             COutPoint outpt(out.tx->GetHash(), out.i);
             coinControl->Select(outpt);
@@ -3421,8 +3417,6 @@ void CWallet::AutoCombineDust()
         }
 
         LogPrintf("AutoCombineDust sent transaction\n");
-
-        delete coinControl;
     }
 }
 

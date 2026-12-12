@@ -120,11 +120,18 @@ CBlockTemplate* CreateNewBlock(const CScript& scriptPubKeyIn, CWallet* pwallet, 
     // ppcoin: if coinstake available add coinstake tx
     static int64_t nLastCoinStakeSearchTime = GetAdjustedTime(); // only initialized at startup
 
+    // Tip the coinstake is searched against. The block must be built on this same tip,
+    // see the check under cs_main below.
+    CBlockIndex* pindexStake = NULL;
+
     if (fProofOfStake) {
         boost::this_thread::interruption_point();
         pblock->nTime = GetAdjustedTime();
-        CBlockIndex* pindexPrev = chainActive.Tip();
-        pblock->nBits = GetNextWorkRequired(pindexPrev, pblock);
+        {
+            LOCK(cs_main);
+            pindexStake = chainActive.Tip();
+        }
+        pblock->nBits = GetNextWorkRequired(pindexStake, pblock);
         CMutableTransaction txCoinStake;
         int64_t nSearchTime = pblock->nTime; // search to current time
         bool fStakeFound = false;
@@ -165,6 +172,13 @@ CBlockTemplate* CreateNewBlock(const CScript& scriptPubKeyIn, CWallet* pwallet, 
 
     {
         LOCK2(cs_main, mempool.cs);
+
+        // A new block came in during the stake search: the coinstake was made for the old
+        // tip, so drop this attempt and let the miner start over on the new one.
+        if (fProofOfStake && chainActive.Tip() != pindexStake) {
+            LogPrintf("CreateNewBlock(): new block came in during the stake search, discarding\n");
+            return NULL;
+        }
 
         CBlockIndex* pindexPrev = chainActive.Tip();
         const int nHeight = pindexPrev->nHeight + 1;
@@ -351,7 +365,13 @@ CBlockTemplate* CreateNewBlock(const CScript& scriptPubKeyIn, CWallet* pwallet, 
 
         // Compute final coinbase transaction.
         if (fProofOfStake) {
-            pblock->vtx[0].vin[0].scriptSig = CScript() << nHeight << OP_0;
+            // Rebuild the coinbase rather than editing vtx[0] in place: CTransaction caches
+            // its hash, and a stale one gives a merkle root that only this node accepts.
+            // The miner doesn't run IncrementExtraNonce on PoS blocks, so it is final here
+            CMutableTransaction txCoinbase(pblock->vtx[0]);
+            txCoinbase.vin[0].scriptSig = CScript() << nHeight << OP_0;
+            pblock->vtx[0] = txCoinbase;
+            pblock->hashMerkleRoot = pblock->BuildMerkleTree();
         } else if (!fProofOfStake) {
             txNew.vin[0].scriptSig = CScript() << nHeight << OP_0;
             pblock->vtx[0] = txNew;
@@ -458,6 +478,7 @@ void BitcoinMiner(CWallet* pwallet, bool fProofOfStake)
     //control the amount of times the client will check for mintable coins
     static bool fMintableCoins = false;
     static int64_t nMintableLastCheck = 0;
+    std::string strLastPause;
 
     while (fGenerateBitcoins || fProofOfStake) {
         if (fProofOfStake) {
@@ -487,6 +508,21 @@ void BitcoinMiner(CWallet* pwallet, bool fProofOfStake)
                     continue;
             }
 
+            // Don't extend a branch of our own: see GetStakingPauseReason.
+            const std::string strPause = GetStakingPauseReason();
+            if (!strPause.empty()) {
+                if (strPause != strLastPause)
+                    LogPrintf("BitBlocksMiner : staking paused: %s\n", strPause);
+                strLastPause = strPause;
+                nLastCoinStakeSearchInterval = 0;
+                MilliSleep(5000);
+                continue;
+            }
+            if (!strLastPause.empty()) {
+                LogPrintf("BitBlocksMiner : staking resumed\n");
+                strLastPause.clear();
+            }
+
             if (mapHashedBlocks.count(chainActive.Tip()->nHeight)) //search our map of hashed blocks, see if bestblock has been hashed yet
             {
                 if (GetTime() - mapHashedBlocks[chainActive.Tip()->nHeight] < max(pwallet->nHashInterval, (unsigned int)1)) // wait half of the nHashDrift with max wait of 3 minutes
@@ -510,10 +546,12 @@ void BitcoinMiner(CWallet* pwallet, bool fProofOfStake)
             continue;
 
         CBlock* pblock = &pblocktemplate->block;
-        IncrementExtraNonce(pblock, pindexPrev, nExtraNonce);
 
         //Stake miner main
         if (fProofOfStake) {
+            // CreateNewBlock already set the coinbase for the tip the block is built on.
+            // Rewriting it here with pindexPrev (read before the template) put a stale
+            // height in it whenever a block came in meanwhile.
             LogPrintf("CPUMiner : proof-of-stake block found %s \n", pblock->GetHash().ToString().c_str());
 
             if (!pblock->SignBlock(*pwallet)) {
@@ -528,6 +566,16 @@ void BitcoinMiner(CWallet* pwallet, bool fProofOfStake)
 
             continue;
         }
+
+        // The template may be built on a newer tip than the one read above
+        {
+            LOCK(cs_main);
+            BlockMap::iterator mi = mapBlockIndex.find(pblock->hashPrevBlock);
+            if (mi == mapBlockIndex.end() || !mi->second)
+                continue;
+            pindexPrev = mi->second;
+        }
+        IncrementExtraNonce(pblock, pindexPrev, nExtraNonce);
 
         LogPrintf("Running BitBlocksMiner with %u transactions in block (%u bytes)\n", pblock->vtx.size(),
             ::GetSerializeSize(*pblock, SER_NETWORK, PROTOCOL_VERSION));

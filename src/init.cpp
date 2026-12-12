@@ -456,6 +456,8 @@ std::string HelpMessage(HelpMessageMode mode)
 #ifdef ENABLE_WALLET
     strUsage += HelpMessageGroup(_("Staking options:"));
     strUsage += HelpMessageOpt("-staking=<n>", strprintf(_("Enable staking functionality (0-1, default: %u)"), 1));
+    strUsage += HelpMessageOpt("-stakeisolationblocks=<n>", strprintf(_("Pause staking after <n> blocks in a row staked by this node with none from a peer, 0 to disable (default: %u)"), DEFAULT_STAKE_ISOLATION_BLOCKS));
+    strUsage += HelpMessageOpt("-stakeisolationwait=<n>", strprintf(_("Resume staking paused by -stakeisolationblocks after <n> minutes without a new block (default: %u)"), DEFAULT_STAKE_ISOLATION_WAIT));
     strUsage += HelpMessageOpt("-reservebalance=<amt>", _("Keep the specified amount available for spending at all times (default: 0)"));
     if (GetBoolArg("-help-debug", false)) {
         strUsage += HelpMessageOpt("-printstakemodifier", _("Display the stake modifier calculations in the debug.log file."));
