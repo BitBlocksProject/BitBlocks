@@ -478,6 +478,7 @@ void BitcoinMiner(CWallet* pwallet, bool fProofOfStake)
     //control the amount of times the client will check for mintable coins
     static bool fMintableCoins = false;
     static int64_t nMintableLastCheck = 0;
+    std::string strLastPause;
 
     while (fGenerateBitcoins || fProofOfStake) {
         if (fProofOfStake) {
@@ -505,6 +506,21 @@ void BitcoinMiner(CWallet* pwallet, bool fProofOfStake)
                 }
                 if (!fGenerateBitcoins && !fProofOfStake)
                     continue;
+            }
+
+            // Don't extend a branch of our own: see GetStakingPauseReason.
+            const std::string strPause = GetStakingPauseReason();
+            if (!strPause.empty()) {
+                if (strPause != strLastPause)
+                    LogPrintf("BitBlocksMiner : staking paused: %s\n", strPause);
+                strLastPause = strPause;
+                nLastCoinStakeSearchInterval = 0;
+                MilliSleep(5000);
+                continue;
+            }
+            if (!strLastPause.empty()) {
+                LogPrintf("BitBlocksMiner : staking resumed\n");
+                strLastPause.clear();
             }
 
             if (mapHashedBlocks.count(chainActive.Tip()->nHeight)) //search our map of hashed blocks, see if bestblock has been hashed yet
