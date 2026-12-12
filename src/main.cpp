@@ -60,16 +60,24 @@ map<unsigned int, unsigned int> mapHashedBlocks;
 
 /**
  * Bounded, runtime-only guard against stake amplification: maps a stake
- * (outpoint, block nTime) to the hash of the first block we saw carrying it.
+ * (outpoint, block nTime) and the parent it builds on to the hash of the first
+ * block we saw carrying that stake on that parent.
  *
  * Deliberately NOT the old setStakeSeen: that one was populated for every
  * historical block at load time, which would have made -reindex, -loadblock and
  * ReprocessBlocks() fail. This one is only ever filled by blocks arriving at
  * runtime, is keyed to the first block hash so re-submitting a block we already
- * have is not a false duplicate, and never marks the block index. Dropping a
- * block here is a local decision that cannot fork the network.
+ * have is not a false duplicate, and never marks the block index.
+ *
+ * Keyed by parent too: a staker that loses a race keeps the same kernel (it
+ * depends on the coin and the time, not on the parent) and honestly reuses it
+ * on the next tip. Keyed by stake alone, nodes that had seen the losing block
+ * dropped the winning one for good and split from the rest of the network (the
+ * fork at 4215804). Reusing a stake on another parent is left to
+ * CheckProofOfStake, which checks the input against the block's own branch.
  */
-static map<pair<COutPoint, unsigned int>, uint256> mapStakeSeenRecent;
+typedef pair<pair<COutPoint, unsigned int>, uint256> StakeSeenKey;
+static map<StakeSeenKey, uint256> mapStakeSeenRecent;
 static const size_t MAX_STAKE_SEEN_RECENT = 5000;
 CChain chainActive;
 CBlockIndex* pindexBestHeader = NULL;
@@ -3738,9 +3746,9 @@ bool ProcessNewBlock(CValidationState& state, CNode* pfrom, CBlock* pblock, CDis
 
     // ppcoin: check proof-of-stake
     // Limited duplicity on stake: prevents block flood attack.
-    // Two DIFFERENT blocks carrying the same stake at the same nTime is stake
-    // amplification. Drop it locally; never score DoS (an honest staker can
-    // race itself) and never touch the block index.
+    // Two DIFFERENT blocks carrying the same stake at the same nTime on the
+    // same parent is stake amplification. Drop it locally; never score DoS (an
+    // honest staker can race itself) and never touch the block index.
     //
     // This is a cheap pre-check only. The cache is populated further down, once
     // the block has actually been accepted -- see the note there.
@@ -3755,10 +3763,11 @@ bool ProcessNewBlock(CValidationState& state, CNode* pfrom, CBlock* pblock, CDis
         const pair<COutPoint, unsigned int> kStake = pblock->GetProofOfStake();
         const uint256 hashThis = pblock->GetHash();
         LOCK(cs_main);
-        map<pair<COutPoint, unsigned int>, uint256>::const_iterator itStake = mapStakeSeenRecent.find(kStake);
+        map<StakeSeenKey, uint256>::const_iterator itStake = mapStakeSeenRecent.find(StakeSeenKey(kStake, pblock->hashPrevBlock));
         if (itStake != mapStakeSeenRecent.end() && itStake->second != hashThis && !mapBlockIndex.count(hashThis))
-            return error("ProcessNewBlock() : duplicate proof-of-stake (%s, %d) for block %s (first seen %s)",
-                kStake.first.ToString().c_str(), kStake.second, hashThis.ToString().c_str(), itStake->second.ToString().c_str());
+            return error("ProcessNewBlock() : duplicate proof-of-stake (%s, %d) on parent %s for block %s (first seen %s)",
+                kStake.first.ToString().c_str(), kStake.second, pblock->hashPrevBlock.ToString().c_str(),
+                hashThis.ToString().c_str(), itStake->second.ToString().c_str());
     }
 
     // NovaCoin: check proof-of-stake block signature
@@ -3807,7 +3816,8 @@ bool ProcessNewBlock(CValidationState& state, CNode* pfrom, CBlock* pblock, CDis
         if (pfrom != NULL && pblock->IsProofOfStake()) {
             if (mapStakeSeenRecent.size() > MAX_STAKE_SEEN_RECENT)
                 mapStakeSeenRecent.clear();
-            mapStakeSeenRecent[pblock->GetProofOfStake()] = pblock->GetHash();
+            // Keep the first block seen for this stake and parent.
+            mapStakeSeenRecent.insert(make_pair(StakeSeenKey(pblock->GetProofOfStake(), pblock->hashPrevBlock), pblock->GetHash()));
         }
         break;
     }
