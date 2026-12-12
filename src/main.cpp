@@ -60,17 +60,35 @@ map<unsigned int, unsigned int> mapHashedBlocks;
 
 /**
  * Bounded, runtime-only guard against stake amplification: maps a stake
- * (outpoint, block nTime) to the hash of the first block we saw carrying it.
+ * (outpoint, block nTime) and the parent it builds on to the hash of the first
+ * block we saw carrying that stake on that parent.
  *
  * Deliberately NOT the old setStakeSeen: that one was populated for every
  * historical block at load time, which would have made -reindex, -loadblock and
  * ReprocessBlocks() fail. This one is only ever filled by blocks arriving at
  * runtime, is keyed to the first block hash so re-submitting a block we already
- * have is not a false duplicate, and never marks the block index. Dropping a
- * block here is a local decision that cannot fork the network.
+ * have is not a false duplicate, and never marks the block index.
+ *
+ * Keyed by parent too: a staker that loses a race keeps the same kernel (it
+ * depends on the coin and the time, not on the parent) and honestly reuses it
+ * on the next tip. Keyed by stake alone, nodes that had seen the losing block
+ * dropped the winning one for good and split from the rest of the network (the
+ * fork at 4215804). Reusing a stake on another parent is left to
+ * CheckProofOfStake, which checks the input against the block's own branch.
  */
-static map<pair<COutPoint, unsigned int>, uint256> mapStakeSeenRecent;
+typedef pair<pair<COutPoint, unsigned int>, uint256> StakeSeenKey;
+static map<StakeSeenKey, uint256> mapStakeSeenRecent;
 static const size_t MAX_STAKE_SEEN_RECENT = 5000;
+
+/**
+ * Fork signals, guarded by cs_main. nOwnBlocksInARow counts the blocks that
+ * became our tip straight from our own staker since the last tip that came from
+ * a peer (see GetStakingPauseReason). nTimeDeepForkPeerSeen is when a peer that
+ * is up to date last sent us a block from a branch that split from ours beyond
+ * the reorganization limit (see NoteDeepForkPeer).
+ */
+static int nOwnBlocksInARow = 0;
+static int64_t nTimeDeepForkPeerSeen = 0;
 CChain chainActive;
 CBlockIndex* pindexBestHeader = NULL;
 int64_t nTimeBestReceived = 0;
@@ -3409,6 +3427,37 @@ bool CheckBlock(const CBlock& block, CValidationState& state, bool fCheckPOW, bo
     return true;
 }
 
+std::string GetStakingPauseReason()
+{
+    LOCK(cs_main);
+    const int nIsolationBlocks = GetArg("-stakeisolationblocks", DEFAULT_STAKE_ISOLATION_BLOCKS);
+    if (nIsolationBlocks > 0 && nOwnBlocksInARow >= nIsolationBlocks && chainActive.Tip() != NULL) {
+        const int64_t nWait = GetArg("-stakeisolationwait", DEFAULT_STAKE_ISOLATION_WAIT) * 60;
+        if (GetAdjustedTime() - chainActive.Tip()->GetBlockTime() < nWait)
+            return strprintf("the last %d blocks were all staked by this node and none came from a peer", nOwnBlocksInARow);
+    }
+    return "";
+}
+
+// pfrom sent a block from a branch that split from ours beyond the
+// reorganization limit, so neither of us can switch to the other's chain. The
+// split is reported once the branch is past the limit, from its first blocks
+// after the fork point, so its total work is unknown here (blocks are fetched
+// with getblocks, there are no headers to compare). Hence a warning only, and
+// only for peers whose own chain is current: nodes stuck on old forks for
+// months are common and say nothing about this node.
+static void NoteDeepForkPeer(CNode* pfrom)
+{
+    LOCK(cs_main);
+    if (pfrom->nStartingHeight < chainActive.Height() - Params().MaxReorganizationDepth())
+        return;
+    if (GetTime() - nTimeDeepForkPeerSeen > 10 * 60)
+        LogPrintf("WARNING: peer=%d (%s, height %d) is on a chain that split from ours more than %d blocks ago. "
+                  "Either it or this node is on a fork.\n",
+            pfrom->id, pfrom->addr.ToString(), pfrom->nStartingHeight, Params().MaxReorganizationDepth());
+    nTimeDeepForkPeerSeen = GetTime();
+}
+
 bool CheckWork(const CBlock& block, CBlockIndex* const pindexPrev, CValidationState& state)
 {
     if (pindexPrev == NULL)
@@ -3460,7 +3509,8 @@ bool ContextualCheckBlockHeader(const CBlockHeader& block, CValidationState& sta
 
     //If this is a reorg, check that it is not too depp
     if (chainActive.Height() - nHeight >= Params().MaxReorganizationDepth())
-        return state.DoS(1, error("%s: forked chain older than max reorganization depth (height %d)", __func__, nHeight));
+        return state.DoS(1, error("%s: forked chain older than max reorganization depth (height %d)", __func__, nHeight),
+            0, "bad-fork-depth");
 
     // Check timestamp against prev
     if (block.GetBlockTime() <= pindexPrev->GetMedianTimePast()) {
@@ -3738,9 +3788,9 @@ bool ProcessNewBlock(CValidationState& state, CNode* pfrom, CBlock* pblock, CDis
 
     // ppcoin: check proof-of-stake
     // Limited duplicity on stake: prevents block flood attack.
-    // Two DIFFERENT blocks carrying the same stake at the same nTime is stake
-    // amplification. Drop it locally; never score DoS (an honest staker can
-    // race itself) and never touch the block index.
+    // Two DIFFERENT blocks carrying the same stake at the same nTime on the
+    // same parent is stake amplification. Drop it locally; never score DoS (an
+    // honest staker can race itself) and never touch the block index.
     //
     // This is a cheap pre-check only. The cache is populated further down, once
     // the block has actually been accepted -- see the note there.
@@ -3755,10 +3805,11 @@ bool ProcessNewBlock(CValidationState& state, CNode* pfrom, CBlock* pblock, CDis
         const pair<COutPoint, unsigned int> kStake = pblock->GetProofOfStake();
         const uint256 hashThis = pblock->GetHash();
         LOCK(cs_main);
-        map<pair<COutPoint, unsigned int>, uint256>::const_iterator itStake = mapStakeSeenRecent.find(kStake);
+        map<StakeSeenKey, uint256>::const_iterator itStake = mapStakeSeenRecent.find(StakeSeenKey(kStake, pblock->hashPrevBlock));
         if (itStake != mapStakeSeenRecent.end() && itStake->second != hashThis && !mapBlockIndex.count(hashThis))
-            return error("ProcessNewBlock() : duplicate proof-of-stake (%s, %d) for block %s (first seen %s)",
-                kStake.first.ToString().c_str(), kStake.second, hashThis.ToString().c_str(), itStake->second.ToString().c_str());
+            return error("ProcessNewBlock() : duplicate proof-of-stake (%s, %d) on parent %s for block %s (first seen %s)",
+                kStake.first.ToString().c_str(), kStake.second, pblock->hashPrevBlock.ToString().c_str(),
+                hashThis.ToString().c_str(), itStake->second.ToString().c_str());
     }
 
     // NovaCoin: check proof-of-stake block signature
@@ -3807,13 +3858,26 @@ bool ProcessNewBlock(CValidationState& state, CNode* pfrom, CBlock* pblock, CDis
         if (pfrom != NULL && pblock->IsProofOfStake()) {
             if (mapStakeSeenRecent.size() > MAX_STAKE_SEEN_RECENT)
                 mapStakeSeenRecent.clear();
-            mapStakeSeenRecent[pblock->GetProofOfStake()] = pblock->GetHash();
+            // Keep the first block seen for this stake and parent.
+            mapStakeSeenRecent.insert(make_pair(StakeSeenKey(pblock->GetProofOfStake(), pblock->hashPrevBlock), pblock->GetHash()));
         }
         break;
     }
 
     if (!ActivateBestChain(state, pblock))
         return error("%s : ActivateBestChain failed", __func__);
+
+    // Track who extends our tip, for the staker's isolation check. Blocks read
+    // from disk (-reindex, -loadblock) don't count.
+    if (dbp == NULL) {
+        LOCK(cs_main);
+        if (chainActive.Tip() && chainActive.Tip()->GetBlockHash() == pblock->GetHash()) {
+            if (pfrom != NULL)
+                nOwnBlocksInARow = 0;
+            else if (pblock->IsProofOfStake())
+                nOwnBlocksInARow++;
+        }
+    }
 
     if (!fLiteMode) {
         if (masternodeSync.RequestedMasternodeAssets > MASTERNODE_SYNC_LIST) {
@@ -4548,6 +4612,11 @@ string GetWarnings(string strFor)
     if (strMiscWarning != "") {
         nPriority = 1000;
         strStatusBar = strMiscWarning;
+    }
+
+    if (nTimeDeepForkPeerSeen != 0 && GetTime() - nTimeDeepForkPeerSeen < DEEP_FORK_WARNING_TIME) {
+        nPriority = 1500;
+        strStatusBar = strRPC = _("Warning: A peer is on a chain that split from ours more than 100 blocks ago. Either it or this node is on a fork: compare your best block hash with other nodes.");
     }
 
     if (fLargeWorkForkFound) {
@@ -5492,6 +5561,8 @@ bool static ProcessMessage(CNode* pfrom, string strCommand, CDataStream& vRecv, 
 
             CValidationState state;
             ProcessNewBlock(state, pfrom, &block);
+            if (state.GetRejectReason() == "bad-fork-depth" || state.GetRejectReason() == "bad-pos-fork-depth")
+                NoteDeepForkPeer(pfrom);
             int nDoS;
             if (state.IsInvalid(nDoS)) {
                 pfrom->PushMessage("reject", strCommand, state.GetRejectCode(),
