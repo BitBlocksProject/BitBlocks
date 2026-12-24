@@ -1980,10 +1980,10 @@ Value setstakesplitthreshold(const Array& params, bool fHelp)
     if (fHelp || params.size() != 1)
         throw runtime_error(
             "setstakesplitthreshold value\n"
-            "\nThis will set the output size of your stakes to never be below this number\n"
+            "\nSplit a stake only if both outputs reach this amount after the masternode payment.\n"
 
             "\nArguments:\n"
-            "1. value   (numeric, required) Threshold value between 1 and 999999\n"
+            "1. value   (numeric, required) Threshold in BBK from 1 to 999999, or 0 to disable splitting\n"
             "\nResult:\n"
             "{\n"
             "  \"threshold\": n,    (numeric) Threshold value set\n"

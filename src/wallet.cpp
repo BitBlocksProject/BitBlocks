@@ -2327,6 +2327,33 @@ bool CWallet::CreateTransaction(CScript scriptPubKey, const CAmount& nValue, CWa
     return CreateTransaction(vecSend, wtxNew, reservekey, nFeeRet, strFailReason, coinControl, coin_type, useIX, nFeePay);
 }
 
+bool CWallet::FillCoinStakeOutputs(CMutableTransaction& txNew, CAmount principal) const
+{
+    AssertLockHeld(cs_main);
+    assert(txNew.vout.size() == 2 && txNew.vout[0].IsEmpty());
+
+    // A coinstake pays no fee. Use the same parent height as FillBlockPayee.
+    const int height = chainActive.Height();
+    const CAmount reward = GetBlockValue(height);
+    const CAmount credit = principal + reward;
+    const CAmount netCredit = credit - GetMasternodePayment(height, reward);
+    if (netCredit <= 0)
+        return error("CreateCoinStake : non-positive stake output");
+
+    // Split only when both outputs can meet the threshold after payment.
+    // Keep the odd satoshi on the last output, which also pays any remainder.
+    txNew.vout[1].nValue = credit;
+    {
+        LOCK(cs_wallet);
+        if (nStakeSplitThreshold > 0 && static_cast<uint64_t>(netCredit / 2 / COIN) >= nStakeSplitThreshold) {
+            txNew.vout[1].nValue = credit / 2;
+            txNew.vout.push_back(CTxOut(credit - credit / 2, txNew.vout[1].scriptPubKey));
+        }
+    }
+    FillBlockPayee(txNew, 0, true);
+    return true;
+}
+
 // ppcoin: create coin stake transaction
 bool CWallet::CreateCoinStake(const CKeyStore& keystore, unsigned int nBits, int64_t nSearchInterval, CMutableTransaction& txNew, unsigned int& nTxNewTime)
 {
@@ -2466,13 +2493,6 @@ bool CWallet::CreateCoinStake(const CKeyStore& keystore, unsigned int nBits, int
             vwtxPrev.push_back(pcoin.first);
             txNew.vout.push_back(CTxOut(0, scriptPubKeyOut));
 
-            //presstab HyperStake - calculate the total size of our new output including the stake reward so that we can use it to decide whether to split the stake outputs
-            const CBlockIndex* pIndex0 = chainActive.Tip();
-            uint64_t nTotalSize = pcoin.first->vout[pcoin.second].nValue + GetBlockValue(pIndex0->nHeight);
-
-            if (nTotalSize / 2 > nStakeSplitThreshold * COIN)
-                txNew.vout.push_back(CTxOut(0, scriptPubKeyOut)); //split stake
-
             if (fDebug && GetBoolArg("-printcoinstake", false))
                 LogPrintf("CreateCoinStake : added kernel type=%d\n", whichType);
             fKernelFound = true;
@@ -2484,26 +2504,18 @@ bool CWallet::CreateCoinStake(const CKeyStore& keystore, unsigned int nBits, int
     if (nCredit == 0 || nCredit > nBalance - nReserveBalance)
         return false;
 
-    // Calculate reward
-    CAmount nReward;
-    const CBlockIndex* pIndex0 = chainActive.Tip();
-    nReward = GetBlockValue(pIndex0->nHeight);
-    nCredit += nReward;
-
-    // Set output amount. A coinstake pays no fee: under PoS it would only be destroyed.
-    if (txNew.vout.size() == 3) {
-        txNew.vout[1].nValue = (nCredit / 2 / CENT) * CENT;
-        txNew.vout[2].nValue = nCredit - txNew.vout[1].nValue;
-    } else
-        txNew.vout[1].nValue = nCredit;
+    {
+        LOCK(cs_main);
+        if (!chainActive.Tip() || chainActive.Tip()->GetBlockHash() != hashTip)
+            return false;
+        if (!FillCoinStakeOutputs(txNew, nCredit))
+            return false;
+    }
 
     // Limit size
     unsigned int nBytes = ::GetSerializeSize(txNew, SER_NETWORK, PROTOCOL_VERSION);
     if (nBytes >= DEFAULT_BLOCK_MAX_SIZE / 5)
         return error("CreateCoinStake : exceeded coinstake size limit");
-
-    //Masternode payment
-    FillBlockPayee(txNew, 0, true);
 
     // Sign
     int nIn = 0;
