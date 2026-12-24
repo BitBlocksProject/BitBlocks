@@ -301,18 +301,15 @@ void CMasternodePayments::FillBlockPayee(CMutableTransaction& txNew, int64_t nFe
     
     if (hasPayment) {
         if (fProofOfStake) {
-            /**For Proof Of Stake vout[0] must be null
-             * Stake reward can be split into many different outputs, so we must
-             * use vout.size() to align with several different cases.
-             * An additional output is appended as the masternode payment
-             */
-            unsigned int i = txNew.vout.size();
-            txNew.vout.resize(i + 1);
-            txNew.vout[i].scriptPubKey = payee;
-            txNew.vout[i].nValue = masternodePayment;
-
-            //subtract mn payment from the stake reward
-            txNew.vout[i - 1].nValue -= masternodePayment;
+            // Leave the coinstake marker at index zero untouched. Charge each
+            // stake output its share, with any rounding remainder on the last.
+            assert(txNew.vout.size() >= 2);
+            const CAmount outputs = txNew.vout.size() - 1;
+            const CAmount share = masternodePayment / outputs;
+            for (size_t i = 1; i < txNew.vout.size(); ++i)
+                txNew.vout[i].nValue -= share;
+            txNew.vout.back().nValue -= masternodePayment % outputs;
+            txNew.vout.emplace_back(masternodePayment, payee);
         } else {
             txNew.vout.resize(2);
             txNew.vout[1].scriptPubKey = payee;
@@ -325,8 +322,8 @@ void CMasternodePayments::FillBlockPayee(CMutableTransaction& txNew, int64_t nFe
         CBitcoinAddress address2(address1);
 
         LogPrint("masternode","Masternode payment of %s to %s\n", FormatMoney(masternodePayment).c_str(), address2.ToString().c_str());
-    } else {
-      	txNew.vout[0].nValue = blockValue;
+    } else if (!fProofOfStake) {
+        txNew.vout[0].nValue = blockValue;
     }
 }
 

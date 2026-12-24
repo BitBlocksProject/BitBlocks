@@ -3,6 +3,7 @@
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #include "wallet.h"
+#include "masternode-payments.h"
 
 #include <set>
 #include <stdint.h>
@@ -303,6 +304,81 @@ BOOST_AUTO_TEST_CASE(coin_selection_tests)
         }
     }
     empty_wallet();
+}
+
+BOOST_AUTO_TEST_CASE(coinstake_split_after_masternode_payment)
+{
+    LOCK(cs_main);
+    CBlockIndex tip;
+    tip.nHeight = 4200000; // 25 BBK subsidy, 18.75 BBK masternode payment
+    const int height = tip.nHeight + 1;
+    BOOST_REQUIRE(!masternodePayments.mapMasternodeBlocks.count(height));
+    struct RestoreChain {
+        CBlockIndex* previous;
+        int height;
+        ~RestoreChain()
+        {
+            masternodePayments.mapMasternodeBlocks.erase(height);
+            chainActive.SetTip(previous);
+        }
+    } restore{chainActive.Tip(), height};
+    chainActive.SetTip(&tip);
+
+    CWallet staker;
+    BOOST_REQUIRE_EQUAL(staker.nStakeSplitThreshold, 20000U);
+    const CScript stakeScript = GetScriptForDestination(CKeyID(uint160(1)));
+    const CScript payee = GetScriptForDestination(CKeyID(uint160(2)));
+    CMutableTransaction base;
+    base.vin.emplace_back(COutPoint(uint256(1), 0));
+    base.vout.emplace_back(0, CScript());
+    base.vout.emplace_back(0, stakeScript);
+
+    // With no payee the marker must still be empty and the subsidy credited once.
+    CMutableTransaction unpaid = base;
+    BOOST_REQUIRE(staker.FillCoinStakeOutputs(unpaid, 10 * COIN));
+    BOOST_REQUIRE_EQUAL(unpaid.vout.size(), 2U);
+    BOOST_CHECK(CTransaction(unpaid).IsCoinStake());
+    BOOST_CHECK_EQUAL(unpaid.vout[1].nValue, 35 * COIN);
+
+    CMasternodeBlockPayees votes(height);
+    votes.AddPayee(payee, MNPAYMENTS_SIGNATURES_REQUIRED);
+    masternodePayments.mapMasternodeBlocks[height] = votes;
+
+    const CAmount netReward = 625 * CENT;
+    const CAmount boundary = 40000 * COIN - netReward;
+    const struct {
+        CAmount principal;
+        uint64_t threshold;
+        bool split;
+    } cases[] = {
+        {10 * COIN, 1, true}, // previously 17.50 and -1.25 BBK
+        {3980 * COIN, 2000, false}, // gross credit alone would trigger a split
+        {4000 * COIN, 2000, true}, // custom threshold
+        {boundary - 1, staker.nStakeSplitThreshold, false},
+        {boundary, staker.nStakeSplitThreshold, true},
+        {boundary + 1, staker.nStakeSplitThreshold, true},
+        {40000 * COIN, 0, false},
+    };
+    for (const auto& test : cases) {
+        CMutableTransaction tx = base;
+        staker.nStakeSplitThreshold = test.threshold;
+        BOOST_REQUIRE(staker.FillCoinStakeOutputs(tx, test.principal));
+        BOOST_REQUIRE_EQUAL(tx.vout.size(), test.split ? 4U : 3U);
+        const CTransaction result(tx);
+        CValidationState state;
+        BOOST_CHECK(CheckTransaction(result, state));
+        BOOST_CHECK(result.IsCoinStake());
+        BOOST_CHECK_EQUAL(result.GetValueOut(), test.principal + 25 * COIN);
+        BOOST_CHECK(tx.vout.back().scriptPubKey == payee);
+        BOOST_CHECK_EQUAL(tx.vout.back().nValue, 1875 * CENT);
+        const CAmount net = test.principal + netReward;
+        BOOST_CHECK(tx.vout[1].scriptPubKey == stakeScript);
+        BOOST_CHECK_EQUAL(tx.vout[1].nValue, test.split ? net / 2 : net);
+        if (test.split) {
+            BOOST_CHECK(tx.vout[2].scriptPubKey == stakeScript);
+            BOOST_CHECK_EQUAL(tx.vout[2].nValue, net - net / 2);
+        }
+    }
 }
 
 BOOST_AUTO_TEST_SUITE_END()
