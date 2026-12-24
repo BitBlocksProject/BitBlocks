@@ -825,16 +825,6 @@
         <translation>Šifrovat a dešivraovat klíče s použitím frázového hesla</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>&amp;MultiSend</source>
-        <translation>&amp;MultiSend</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>MultiSend Settings</source>
-        <translation>Nastavení MultiSendu</translation>
-    </message>
-    <message>
         <location line="+13"/>
         <source>Open Wallet &amp;Configuration File</source>
         <translation>Otevřít Pěněženkový &amp;Konfigurační soubor</translation>
@@ -976,11 +966,6 @@
         <translation>Příchozí transakce</translation>
     </message>
     <message>
-        <location line="+0"/>
-        <source>Sent MultiSend transaction</source>
-        <translation>Odeslat MultiSend transakci</translation>
-    </message>
-    <message>
         <location line="+1"/>
         <source>Date: %1
 Amount: %2
@@ -995,29 +980,13 @@ Adresa: %4
     </message>
     <message>
         <location line="+50"/>
-        <source>Staking is active
- MultiSend: %1</source>
-        <translation>Sázení je aktivní
-MultiSend: %1</translation>
+        <source>Staking is active</source>
+        <translation>Sázení je aktivní</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+4"/>
-        <source>Active</source>
-        <translation>Aktivní</translation>
-    </message>
-    <message>
-        <location line="-4"/>
-        <location line="+4"/>
-        <source>Not Active</source>
-        <translation>Neaktivní</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Staking is not active
- MultiSend: %1</source>
-        <translation>Sázení není aktivní
-MultiSend: %1</translation>
+        <source>Staking is not active</source>
+        <translation>Sázení není aktivní</translation>
     </message>
     <message>
         <location line="+30"/>
@@ -1738,172 +1707,6 @@ MultiSend: %1</translation>
         <location line="+1"/>
         <source>Are you sure you want to start MISSING masternodes?</source>
         <translation>Opravdu chcete spostit CHYBĚJÍCÍ masternody?</translation>
-    </message>
-</context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <location filename="../forms/multisenddialog.ui" line="+17"/>
-        <source>MultiSend</source>
-        <translation>MultiSend</translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>Enter whole numbers 1 - 100</source>
-        <translation>Zadejte celé čísla 1-100</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Enter % to Give (1-100)</source>
-        <translation>Zadejte % pro získání (1-100)</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Enter Address to Send to</source>
-        <translation>Zadejte adresu pro odeslání platby</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>MultiSend allows you to automatically send up to 100% of your stake or masternode reward to a list of other BitBlocks addresses after it matures.
-To Add: enter percentage to give and BitBlocks address to add to the MultiSend vector.
-To Delete: Enter address to delete and press delete.
-MultiSend will not be activated unless you have clicked Activate</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <location line="+38"/>
-        <source>Add to MultiSend Vector</source>
-        <translation>Přidat MultiSend Vektor</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Add</source>
-        <translation>Přidat</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Deactivate MultiSend</source>
-        <translation>Deaktivovat MultiSend</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Deactivate</source>
-        <translation>Deaktivovat</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Choose an address from the address book</source>
-        <translation>Vybrat adresu z Vašeho seznamu adres</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Percentage of stake to send</source>
-        <translation>Procento ze sázek k odeslání</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Percentage:</source>
-        <translation>Procento:</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Address to send portion of stake to</source>
-        <translation>Adresa pro zaslání části sázky - stake</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Address:</source>
-        <translation>Adresa:</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Delete Address From MultiSend Vector</source>
-        <translation>Smazat adresu z MultiSend Vektoru</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Delete</source>
-        <translation>Smazat</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Activate MultiSend</source>
-        <translation>Aktivovat MultiSend</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Activate</source>
-        <translation>Aktivovat</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>View MultiSend Vector</source>
-        <translation>Zobrazit MultiSend Vecktor</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>View MultiSend</source>
-        <translation>Zobrazit MultiSend</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Send For Stakes</source>
-        <translation>Poslat pro sázky - stake</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Send For Masternode Rewards</source>
-        <translation>Poslat pro odměny masternodů</translation>
-    </message>
-    <message>
-        <location filename="../multisenddialog.cpp" line="+92"/>
-        <source>The entered address:
-</source>
-        <translation>Zadaná adresa:
-</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source> is invalid.
-Please check the address and try again.</source>
-        <translation>není validní.
-Prosím zkontrolujte adresu a zkuste to znovu.</translation>
-    </message>
-    <message>
-        <location line="+11"/>
-        <source>The total amount of your MultiSend vector is over 100% of your stake reward
-</source>
-        <translation>Celkovvá hodnota Vašeho MultiSend Vekktoru je přes 100% vaší odměny ze vsázení
-</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Please Enter 1 - 100 for percent.</source>
-        <translation>Prosím, zadejte 1-100 procent.</translation>
-    </message>
-    <message>
-        <location line="+20"/>
-        <source>MultiSend Vector
-</source>
-        <translation>MultiSend Vektor
-</translation>
-    </message>
-    <message>
-        <location line="+22"/>
-        <source>Removed </source>
-        <translation>Odstraněno</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Could not locate address
-</source>
-        <translation>Nemůžu najít adresu
-</translation>
     </message>
 </context>
 <context>

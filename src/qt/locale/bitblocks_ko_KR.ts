@@ -651,14 +651,6 @@
         <translation>암호를 사용하여 개인 키 암호화 및 암호해제</translation>
     </message>
     <message>
-        <source>&amp;MultiSend</source>
-        <translation>&amp;다중전송</translation>
-    </message>
-    <message>
-        <source>MultiSend Settings</source>
-        <translation>다중전송 설정</translation>
-    </message>
-    <message>
         <source>Open Wallet &amp;Configuration File</source>
         <translation>지갑 &amp;구성 파일 열기</translation>
     </message>
@@ -771,10 +763,6 @@
         <translation>받은 트랜잭션</translation>
     </message>
     <message>
-        <source>Sent MultiSend transaction</source>
-        <translation>다중 트랜잭션 전송</translation>
-    </message>
-    <message>
         <source>Date: %1
 Amount: %2
 Type: %3
@@ -787,24 +775,12 @@ Address: %4
 </translation>
     </message>
     <message>
-        <source>Staking is active
- MultiSend: %1</source>
-        <translation>스테이킹 활성화
-다중전송: %1</translation>
+        <source>Staking is active</source>
+        <translation>스테이킹 활성화</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>활성</translation>
-    </message>
-    <message>
-        <source>Not Active</source>
-        <translation>비활성</translation>
-    </message>
-    <message>
-        <source>Staking is not active
- MultiSend: %1</source>
-        <translation>스테이킹이 활성화 되지 않음
-다중전송: %1</translation>
+        <source>Staking is not active</source>
+        <translation>스테이킹이 활성화 되지 않음</translation>
     </message>
     <message>
         <source>Wallet is &lt;b&gt;encrypted&lt;/b&gt; and currently &lt;b&gt;unlocked&lt;/b&gt;</source>
@@ -1381,145 +1357,6 @@ Address: %4
     <message>
         <source>Are you sure you want to start MISSING masternodes?</source>
         <translation>누락된 마스터노드를 시작하시겠습니까?</translation>
-    </message>
-</context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <source>MultiSend</source>
-        <translation>다중전송</translation>
-    </message>
-    <message>
-        <source>Enter whole numbers 1 - 100</source>
-        <translation>1 - 100의 정수 입력</translation>
-    </message>
-    <message>
-        <source>Enter % to Give (1-100)</source>
-        <translation>부여할 % 입력 (1-100)</translation>
-    </message>
-    <message>
-        <source>Enter Address to Send to</source>
-        <translation>보낼 주소 입력</translation>
-    </message>
-    <message>
-        <source>MultiSend allows you to automatically send up to 100% of your stake or masternode reward to a list of other BitBlocks addresses after it matures.
-To Add: enter percentage to give and BitBlocks address to add to the MultiSend vector.
-To Delete: Enter address to delete and press delete.
-MultiSend will not be activated unless you have clicked Activate</source>
-        <translation>다중전송을 사용하면 성취 한 뒤 다른 BitBlocks 주소 목록에 최대 100% 스테이크 또는 마스터노드 보상을 자동으로 보낼 수 있습니다.
-추가하려면 : 부여 할 백분율과 다중전송 벡터에 추가 할 BitBlocks 주소를 입력하십시오.
-삭제하려면 삭제할 주소를 입력하고 삭제를 누릅니다.
-활성화를 클릭하지 않으면 다중전송이 활성화되지 않습니다.</translation>
-    </message>
-    <message>
-        <source>Add to MultiSend Vector</source>
-        <translation>다중전송 벡터 추가</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>추가</translation>
-    </message>
-    <message>
-        <source>Deactivate MultiSend</source>
-        <translation>다중전송 비활성화</translation>
-    </message>
-    <message>
-        <source>Deactivate</source>
-        <translation>비활성화</translation>
-    </message>
-    <message>
-        <source>Choose an address from the address book</source>
-        <translation>주소록에서 주소 선택</translation>
-    </message>
-    <message>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <source>Percentage of stake to send</source>
-        <translation>전송할 스테이크 비율</translation>
-    </message>
-    <message>
-        <source>Percentage:</source>
-        <translation>백분율:</translation>
-    </message>
-    <message>
-        <source>Address to send portion of stake to</source>
-        <translation>스테이크 일부를 보낼 주소</translation>
-    </message>
-    <message>
-        <source>Address:</source>
-        <translation>주소:</translation>
-    </message>
-    <message>
-        <source>Delete Address From MultiSend Vector</source>
-        <translation>다중전송 벡터에서 주소 삭제</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>삭제</translation>
-    </message>
-    <message>
-        <source>Activate MultiSend</source>
-        <translation>다중전송 활성화</translation>
-    </message>
-    <message>
-        <source>Activate</source>
-        <translation>활성화</translation>
-    </message>
-    <message>
-        <source>View MultiSend Vector</source>
-        <translation>다중전송 벡터 보기</translation>
-    </message>
-    <message>
-        <source>View MultiSend</source>
-        <translation>다중전송 보기</translation>
-    </message>
-    <message>
-        <source>Send For Stakes</source>
-        <translation>스테이크를 위한 전송</translation>
-    </message>
-    <message>
-        <source>Send For Masternode Rewards</source>
-        <translation>마스터노드 보상 전송</translation>
-    </message>
-    <message>
-        <source>The entered address:
-</source>
-        <translation>입력된 주소:
-</translation>
-    </message>
-    <message>
-        <source> is invalid.
-Please check the address and try again.</source>
-        <translation>올바르지 않습니다.
-주소를 확인하고 다시 시도해주세요.</translation>
-    </message>
-    <message>
-        <source>The total amount of your MultiSend vector is over 100% of your stake reward
-</source>
-        <translation>다중전송 벡터의 총 금액이 스테이크 보상 금액의 100 % 이상입니다
-</translation>
-    </message>
-    <message>
-        <source>Please Enter 1 - 100 for percent.</source>
-        <translation>퍼센트로 1 - 100을 입력하십시오.</translation>
-    </message>
-    <message>
-        <source>MultiSend Vector
-</source>
-        <translation>다중전송 벡터
-</translation>
-    </message>
-    <message>
-        <source>Removed </source>
-        <translation>제거됨</translation>
-    </message>
-    <message>
-        <source>Could not locate address
-</source>
-        <translation>주소를 찾을 수 없습니다
-</translation>
     </message>
 </context>
 <context>

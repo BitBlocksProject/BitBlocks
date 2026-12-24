@@ -424,17 +424,6 @@
     </message>
     </context>
 <context>
-    <name>MultiSendDialog</name>
-    <message>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <source>Address:</source>
-        <translation>Endereço:</translation>
-    </message>
-    </context>
-<context>
     <name>ObfuscationConfig</name>
     </context>
 <context>

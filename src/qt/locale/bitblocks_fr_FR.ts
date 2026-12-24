@@ -631,14 +631,6 @@ Adresse : %4
 </translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Actif</translation>
-    </message>
-    <message>
-        <source>Not Active</source>
-        <translation>Pas actif</translation>
-    </message>
-    <message>
         <source>Wallet is &lt;b&gt;encrypted&lt;/b&gt; and currently &lt;b&gt;unlocked&lt;/b&gt;</source>
         <translation>Le portefeuille est &lt;b&gt;crypté&lt;/b&gt; et actuellement &lt;b&gt;déverrouillé&lt;/b&gt;</translation>
     </message>
@@ -955,71 +947,6 @@ Adresse : %4
         <translation>Vous ne pouvez pas utiliser cette commande tant que la liste de masternodes n'est pas synchronisée</translation>
     </message>
     </context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <source>Enter whole numbers 1 - 100</source>
-        <translation>Entrer un nombre entier 1 - 100</translation>
-    </message>
-    <message>
-        <source>Enter Address to Send to</source>
-        <translation>Entrer l'adresse à laquelle envoyer</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Ajouter</translation>
-    </message>
-    <message>
-        <source>Deactivate</source>
-        <translation>Désactiver</translation>
-    </message>
-    <message>
-        <source>Choose an address from the address book</source>
-        <translation>Choisir une adresse depuis la liste des adresses</translation>
-    </message>
-    <message>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <source>Percentage:</source>
-        <translation>Pourcentage :</translation>
-    </message>
-    <message>
-        <source>Address:</source>
-        <translation>Adresse :</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Supprimer</translation>
-    </message>
-    <message>
-        <source>Activate</source>
-        <translation>Activer</translation>
-    </message>
-    <message>
-        <source>The entered address:
-</source>
-        <translation>L'adresse entrée:
-</translation>
-    </message>
-    <message>
-        <source> is invalid.
-Please check the address and try again.</source>
-        <translation>est invalide.
-Veuillez vérifier l'adresse et réessayer.</translation>
-    </message>
-    <message>
-        <source>Please Enter 1 - 100 for percent.</source>
-        <translation>Veuillez entrer un pourcentage entre 1 et 100.</translation>
-    </message>
-    <message>
-        <source>Could not locate address
-</source>
-        <translation>N'a pas pu localisé l'adresse
-</translation>
-    </message>
-</context>
 <context>
     <name>ObfuscationConfig</name>
     <message>

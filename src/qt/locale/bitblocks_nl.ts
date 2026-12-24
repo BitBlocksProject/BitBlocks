@@ -647,14 +647,6 @@
         <translation>Versleutelen en ontsleutelen door middel van een wachtwoord/wachtzin</translation>
     </message>
     <message>
-        <source>&amp;MultiSend</source>
-        <translation>&amp;MultiSend</translation>
-    </message>
-    <message>
-        <source>MultiSend Settings</source>
-        <translation>MultiSend intellingen</translation>
-    </message>
-    <message>
         <source>Open Wallet &amp;Configuration File</source>
         <translation>Open Portemonnee &amp;Configuratiebestand</translation>
     </message>
@@ -755,24 +747,12 @@
         <translation>Inkomende transactie</translation>
     </message>
     <message>
-        <source>Staking is active
- MultiSend: %1</source>
-        <translation>Staking is actief
-Multisend: %1</translation>
+        <source>Staking is active</source>
+        <translation>Staking is actief</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Actief</translation>
-    </message>
-    <message>
-        <source>Not Active</source>
-        <translation>Niet actief</translation>
-    </message>
-    <message>
-        <source>Staking is not active
- MultiSend: %1</source>
-        <translation>Staking is niet actief
-MultiSend: %1</translation>
+        <source>Staking is not active</source>
+        <translation>Staking is niet actief</translation>
     </message>
     <message>
         <source>Wallet is &lt;b&gt;encrypted&lt;/b&gt; and currently &lt;b&gt;unlocked&lt;/b&gt;</source>
@@ -1157,83 +1137,6 @@ MultiSend: %1</translation>
     <message>
         <source>Start alias</source>
         <translation>Start alias</translation>
-    </message>
-    </context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <source>MultiSend</source>
-        <translation>MultiSend</translation>
-    </message>
-    <message>
-        <source>Enter whole numbers 1 - 100</source>
-        <translation>Geef volledige cijfers in 1-100</translation>
-    </message>
-    <message>
-        <source>Enter Address to Send to</source>
-        <translation>Vul het verzendadres in</translation>
-    </message>
-    <message>
-        <source>Add to MultiSend Vector</source>
-        <translation>Aan MultiSend Vector toevoegen</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Toevoegen</translation>
-    </message>
-    <message>
-        <source>Deactivate MultiSend</source>
-        <translation>Deactiveer MultiSend</translation>
-    </message>
-    <message>
-        <source>Deactivate</source>
-        <translation>Deactiveren</translation>
-    </message>
-    <message>
-        <source>Choose an address from the address book</source>
-        <translation>Kies een adres uit het adresgids</translation>
-    </message>
-    <message>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <source>Percentage of stake to send</source>
-        <translation>Stakingspercentage om te verzenden</translation>
-    </message>
-    <message>
-        <source>Percentage:</source>
-        <translation>Percentage:</translation>
-    </message>
-    <message>
-        <source>Address:</source>
-        <translation>Adres:</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Wissen</translation>
-    </message>
-    <message>
-        <source>Activate MultiSend</source>
-        <translation>Activeer MultiSend</translation>
-    </message>
-    <message>
-        <source>Activate</source>
-        <translation>Activeren</translation>
-    </message>
-    <message>
-        <source>View MultiSend</source>
-        <translation>Bekijk MultiSend</translation>
-    </message>
-    <message>
-        <source>The entered address:
-</source>
-        <translation>Het ingevoerde adres:
-</translation>
-    </message>
-    <message>
-        <source>Removed </source>
-        <translation>Verwijderd</translation>
     </message>
     </context>
 <context>

@@ -647,14 +647,6 @@
         <translation>Šifrovať a dešifrovať privátne kľúče pomocou prístupovej frázy</translation>
     </message>
     <message>
-        <source>&amp;MultiSend</source>
-        <translation>&amp;MultiSend</translation>
-    </message>
-    <message>
-        <source>MultiSend Settings</source>
-        <translation>MultiSend Nastavenia</translation>
-    </message>
-    <message>
         <source>Open Wallet &amp;Configuration File</source>
         <translation>Otvoriť konfiguračný súbor peňaženky</translation>
     </message>
@@ -747,10 +739,6 @@
         <translation>Prichádzajúca transakcia</translation>
     </message>
     <message>
-        <source>Sent MultiSend transaction</source>
-        <translation>Poslať MultiSend transakciu</translation>
-    </message>
-    <message>
         <source>Date: %1
 Amount: %2
 Type: %3
@@ -763,24 +751,12 @@ Adresa: %4
 </translation>
     </message>
     <message>
-        <source>Staking is active
- MultiSend: %1</source>
-        <translation>Staking je aktívny
-MultiSend: %1</translation>
+        <source>Staking is active</source>
+        <translation>Staking je aktívny</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Aktívny</translation>
-    </message>
-    <message>
-        <source>Not Active</source>
-        <translation>Neaktívny</translation>
-    </message>
-    <message>
-        <source>Staking is not active
- MultiSend: %1</source>
-        <translation>Staking nie je aktívny
-MultiSend: %1</translation>
+        <source>Staking is not active</source>
+        <translation>Staking nie je aktívny</translation>
     </message>
     <message>
         <source>Wallet is &lt;b&gt;encrypted&lt;/b&gt; and currently &lt;b&gt;unlocked&lt;/b&gt;</source>
@@ -933,17 +909,6 @@ MultiSend: %1</translation>
     <message>
         <source>Active</source>
         <translation>Aktívny</translation>
-    </message>
-    </context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <source>Address:</source>
-        <translation>Adresa:</translation>
     </message>
     </context>
 <context>

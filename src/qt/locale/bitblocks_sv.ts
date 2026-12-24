@@ -655,14 +655,6 @@ Skriv in en lösenfras i den mellersta boxen. Tryck kryptera för att beräkna d
         <source>Information</source>
         <translation>Information</translation>
     </message>
-    <message>
-        <source>Active</source>
-        <translation>Aktiv</translation>
-    </message>
-    <message>
-        <source>Not Active</source>
-        <translation>Inte aktiv</translation>
-    </message>
     </context>
 <context>
     <name>BlockExplorer</name>
@@ -870,17 +862,6 @@ Skriv in en lösenfras i den mellersta boxen. Tryck kryptera för att beräkna d
     <message>
         <source>Active</source>
         <translation>Aktiv</translation>
-    </message>
-    </context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <source>Address:</source>
-        <translation>Adress:</translation>
     </message>
     </context>
 <context>

@@ -825,16 +825,6 @@
         <translation>Krypter og dekrypter private nøgler ved hjælp af et kodeord</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>&amp;MultiSend</source>
-        <translation>&amp;Massesending</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>MultiSend Settings</source>
-        <translation>Massesending, indstillinger</translation>
-    </message>
-    <message>
         <location line="+13"/>
         <source>Open Wallet &amp;Configuration File</source>
         <translation>Åbn tegnebog &amp;konfigurationsfil</translation>
@@ -976,11 +966,6 @@
         <translation>Indkommende transaktion</translation>
     </message>
     <message>
-        <location line="+0"/>
-        <source>Sent MultiSend transaction</source>
-        <translation>Transaktion til flere adresser afsendt via &quot;multisend&quot; funktionen</translation>
-    </message>
-    <message>
         <location line="+1"/>
         <source>Date: %1
 Amount: %2
@@ -995,29 +980,13 @@ Adresse: %4
     </message>
     <message>
         <location line="+50"/>
-        <source>Staking is active
- MultiSend: %1</source>
-        <translation>&quot;Indskydning af saldo&quot; aktiveret
-&quot;Multisend&quot;: %1</translation>
+        <source>Staking is active</source>
+        <translation>&quot;Indskydning af saldo&quot; aktiveret</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+4"/>
-        <source>Active</source>
-        <translation>Aktiv!</translation>
-    </message>
-    <message>
-        <location line="-4"/>
-        <location line="+4"/>
-        <source>Not Active</source>
-        <translation>Ikke aktiv!</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Staking is not active
- MultiSend: %1</source>
-        <translation>&quot;Indskydning af saldo&quot; ikke aktiveret
-&quot;Multisend&quot;: %1</translation>
+        <source>Staking is not active</source>
+        <translation>&quot;Indskydning af saldo&quot; ikke aktiveret</translation>
     </message>
     <message>
         <location line="+30"/>
@@ -1738,175 +1707,6 @@ Adresse: %4
         <location line="+1"/>
         <source>Are you sure you want to start MISSING masternodes?</source>
         <translation>Er De sikker på at De vil starte alle de manglende masternoder?</translation>
-    </message>
-</context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <location filename="../forms/multisenddialog.ui" line="+17"/>
-        <source>MultiSend</source>
-        <translation>Multisend</translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>Enter whole numbers 1 - 100</source>
-        <translation>Indtast hele tal 1-100</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Enter % to Give (1-100)</source>
-        <translation>Forær % væk 1-100</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Enter Address to Send to</source>
-        <translation>Indtast modtageradresse</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>MultiSend allows you to automatically send up to 100% of your stake or masternode reward to a list of other BitBlocks addresses after it matures.
-To Add: enter percentage to give and BitBlocks address to add to the MultiSend vector.
-To Delete: Enter address to delete and press delete.
-MultiSend will not be activated unless you have clicked Activate</source>
-        <translation>Multisend tillader at De automatisk kan sende op til 100% af Deres belønninger fra såvel indskud som masternodebelønninger til en liste over andre BitBlocks adressater når den er tilstrækkelig stor. 
-For at tilføje: Indtast procentsatsen De ønsker at overføre samt den BitBlocks adresse som skal modtage via Multisendsystemet. 
-For at fjerne: Indtast adressen som skal slettes og klik på slet. 
-Multisend vil ikke fungere med mindre systemet er aktiveret.</translation>
-    </message>
-    <message>
-        <location line="+38"/>
-        <source>Add to MultiSend Vector</source>
-        <translation>Tilføj multisendgrupp</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Add</source>
-        <translation>Tilføj</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Deactivate MultiSend</source>
-        <translation>Déaktiver Multisend</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Deactivate</source>
-        <translation>Deaktiver</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Choose an address from the address book</source>
-        <translation>Vælg en adresse fra adressebogen</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Percentage of stake to send</source>
-        <translation>Send følgendepProcentsats af indskuddet</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Percentage:</source>
-        <translation>Procentsats:</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Address to send portion of stake to</source>
-        <translation>Den modtager adresse som skal modtage en del af indskuddet</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Address:</source>
-        <translation>Adresse</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Delete Address From MultiSend Vector</source>
-        <translation>Slet adresse fra Multisendgruppen</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Delete</source>
-        <translation>Slet</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Activate MultiSend</source>
-        <translation>Aktiver Multisend</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Activate</source>
-        <translation>Aktiver</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>View MultiSend Vector</source>
-        <translation>Vis Multisendgruppe</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>View MultiSend</source>
-        <translation>Vis Multisend</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Send For Stakes</source>
-        <translation>Send til indskud</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Send For Masternode Rewards</source>
-        <translation>Send til Masternodebelønning</translation>
-    </message>
-    <message>
-        <location filename="../multisenddialog.cpp" line="+92"/>
-        <source>The entered address:
-</source>
-        <translation>Den indtastede adresse:
-</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source> is invalid.
-Please check the address and try again.</source>
-        <translation>er ikke gyldig. 
-Kontroller adressen og prøv igen.</translation>
-    </message>
-    <message>
-        <location line="+11"/>
-        <source>The total amount of your MultiSend vector is over 100% of your stake reward
-</source>
-        <translation>Den totale sum af Deres Multisendgruppe er over 100% af Deres indskudsbelønning
-</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Please Enter 1 - 100 for percent.</source>
-        <translation>Indtast en procentsats 1-100 </translation>
-    </message>
-    <message>
-        <location line="+20"/>
-        <source>MultiSend Vector
-</source>
-        <translation>Multisendgruppe
-</translation>
-    </message>
-    <message>
-        <location line="+22"/>
-        <source>Removed </source>
-        <translation>Fjernet</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Could not locate address
-</source>
-        <translation>Kunne ikke finde adresse
-</translation>
     </message>
 </context>
 <context>

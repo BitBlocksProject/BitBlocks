@@ -643,14 +643,6 @@
         <translation>Шифрование и дешифрование личных ключей с использованием кодовой фразы</translation>
     </message>
     <message>
-        <source>&amp;MultiSend</source>
-        <translation>&amp;MultiSend</translation>
-    </message>
-    <message>
-        <source>MultiSend Settings</source>
-        <translation>Настройки MultiSend</translation>
-    </message>
-    <message>
         <source>Open Wallet &amp;Configuration File</source>
         <translation>Открыть файл &amp;настроек кошелька</translation>
     </message>
@@ -763,10 +755,6 @@
         <translation>Входящая транзакция</translation>
     </message>
     <message>
-        <source>Sent MultiSend transaction</source>
-        <translation>Отправленная MultiSend транзакция</translation>
-    </message>
-    <message>
         <source>Date: %1
 Amount: %2
 Type: %3
@@ -779,24 +767,12 @@ Address: %4
 </translation>
     </message>
     <message>
-        <source>Staking is active
- MultiSend: %1</source>
-        <translation>Хранение активно
-MultiSend: %1</translation>
+        <source>Staking is active</source>
+        <translation>Хранение активно</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Активно</translation>
-    </message>
-    <message>
-        <source>Not Active</source>
-        <translation>Не активно</translation>
-    </message>
-    <message>
-        <source>Staking is not active
- MultiSend: %1</source>
-        <translation>Хранение не активно
-MultiSend: %1</translation>
+        <source>Staking is not active</source>
+        <translation>Хранение не активно</translation>
     </message>
     <message>
         <source>Wallet is &lt;b&gt;encrypted&lt;/b&gt; and currently &lt;b&gt;unlocked&lt;/b&gt;</source>
@@ -1381,145 +1357,6 @@ MultiSend: %1</translation>
     <message>
         <source>Are you sure you want to start MISSING masternodes?</source>
         <translation>Вы уверены, что хотите запустить НЕАКТИВНЫЕ мастерноды?</translation>
-    </message>
-</context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <source>MultiSend</source>
-        <translation>MultiSend</translation>
-    </message>
-    <message>
-        <source>Enter whole numbers 1 - 100</source>
-        <translation>Введите целые числа 1 - 100</translation>
-    </message>
-    <message>
-        <source>Enter % to Give (1-100)</source>
-        <translation>Введите % Передачи (1-100)</translation>
-    </message>
-    <message>
-        <source>Enter Address to Send to</source>
-        <translation>Введите адрес для отправки</translation>
-    </message>
-    <message>
-        <source>MultiSend allows you to automatically send up to 100% of your stake or masternode reward to a list of other BitBlocks addresses after it matures.
-To Add: enter percentage to give and BitBlocks address to add to the MultiSend vector.
-To Delete: Enter address to delete and press delete.
-MultiSend will not be activated unless you have clicked Activate</source>
-        <translation>MultiSend позволяет вам автоматически отправлять до 100% вознаграждения за мастерноды и хранение, после их созревания, на другие BitBlocks адреса.
-Для добавления: введите передаваемый процент и BitBlocks адрес для добавления к вектору MultiSend.
-Для удаления: введите удаляемый адрес и нажмите удалить.
-MultiSend будет неактивен до тех пор, пока вы не нажмете Включить</translation>
-    </message>
-    <message>
-        <source>Add to MultiSend Vector</source>
-        <translation>Добавить к вектору MultiSend</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Добавить</translation>
-    </message>
-    <message>
-        <source>Deactivate MultiSend</source>
-        <translation>Выключить MultiSend</translation>
-    </message>
-    <message>
-        <source>Deactivate</source>
-        <translation>Выключить</translation>
-    </message>
-    <message>
-        <source>Choose an address from the address book</source>
-        <translation>Выберите адрес из адресной книги</translation>
-    </message>
-    <message>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <source>Percentage of stake to send</source>
-        <translation>Процент от хранящихся монет для отправки</translation>
-    </message>
-    <message>
-        <source>Percentage:</source>
-        <translation>Проценты:</translation>
-    </message>
-    <message>
-        <source>Address to send portion of stake to</source>
-        <translation>Адрес для отправки части от хранения</translation>
-    </message>
-    <message>
-        <source>Address:</source>
-        <translation>Адрес:</translation>
-    </message>
-    <message>
-        <source>Delete Address From MultiSend Vector</source>
-        <translation>Удалить адрес из Вектора MultiSend</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Удалить</translation>
-    </message>
-    <message>
-        <source>Activate MultiSend</source>
-        <translation>Включить MultiSend</translation>
-    </message>
-    <message>
-        <source>Activate</source>
-        <translation>Включить</translation>
-    </message>
-    <message>
-        <source>View MultiSend Vector</source>
-        <translation>Посмотреть Вектор MultiSend</translation>
-    </message>
-    <message>
-        <source>View MultiSend</source>
-        <translation>Просмотр MultiSend</translation>
-    </message>
-    <message>
-        <source>Send For Stakes</source>
-        <translation>Передавать вознаграждение от хранения</translation>
-    </message>
-    <message>
-        <source>Send For Masternode Rewards</source>
-        <translation>Передавать вознаграждение за мастерноды</translation>
-    </message>
-    <message>
-        <source>The entered address:
-</source>
-        <translation>Введенный адрес:
-</translation>
-    </message>
-    <message>
-        <source> is invalid.
-Please check the address and try again.</source>
-        <translation>недопустим.
-Пожалуйста, проверьте адрес и попробуйте снова.</translation>
-    </message>
-    <message>
-        <source>The total amount of your MultiSend vector is over 100% of your stake reward
-</source>
-        <translation>Итоговое значение вектора MultiSend превышает 100% ваших вознаграждений
-</translation>
-    </message>
-    <message>
-        <source>Please Enter 1 - 100 for percent.</source>
-        <translation>Введите 1 - 100 для указания процентов.</translation>
-    </message>
-    <message>
-        <source>MultiSend Vector
-</source>
-        <translation>Вектор MultiSend
-</translation>
-    </message>
-    <message>
-        <source>Removed </source>
-        <translation>Удалено</translation>
-    </message>
-    <message>
-        <source>Could not locate address
-</source>
-        <translation>Не удалось найти адрес
-</translation>
     </message>
 </context>
 <context>

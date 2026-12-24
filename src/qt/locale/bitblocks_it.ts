@@ -635,10 +635,6 @@
         <translation>Crittografa e decrittografa le chiavi private usando una passphrase</translation>
     </message>
     <message>
-        <source>MultiSend Settings</source>
-        <translation>Impostazioni MultiSend</translation>
-    </message>
-    <message>
         <source>Open a BitBlocks: URI or payment request</source>
         <translation>Apri un BitBlocks: URI o richiesta di pagamento</translation>
     </message>
@@ -699,10 +695,6 @@
         <translation>Transazione in entrata</translation>
     </message>
     <message>
-        <source>Sent MultiSend transaction</source>
-        <translation>Transazioni MultiSend inviate</translation>
-    </message>
-    <message>
         <source>Date: %1
 Amount: %2
 Type: %3
@@ -715,24 +707,12 @@ Indirizzo: %4
 </translation>
     </message>
     <message>
-        <source>Staking is active
- MultiSend: %1</source>
-        <translation>Lo Stacking è attivo
-MultiSend: %1</translation>
+        <source>Staking is active</source>
+        <translation>Lo Stacking è attivo</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Attivo </translation>
-    </message>
-    <message>
-        <source>Not Active</source>
-        <translation>Non Attivo</translation>
-    </message>
-    <message>
-        <source>Staking is not active
- MultiSend: %1</source>
-        <translation>Lo Staking non è attivo
-MultiSend: %1</translation>
+        <source>Staking is not active</source>
+        <translation>Lo Staking non è attivo</translation>
     </message>
     <message>
         <source>Wallet is &lt;b&gt;encrypted&lt;/b&gt; and currently &lt;b&gt;unlocked&lt;/b&gt; for anonimization and staking only</source>
@@ -942,17 +922,6 @@ MultiSend: %1</translation>
     <message>
         <source>Active</source>
         <translation>Attivo </translation>
-    </message>
-    </context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <source>Address:</source>
-        <translation>Indirizzo:</translation>
     </message>
     </context>
 <context>
