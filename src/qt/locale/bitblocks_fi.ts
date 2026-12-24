@@ -640,14 +640,6 @@ Syötä salausavain laatikon keskelle. Paina salaa tuottaaksesi salatun yksityis
         <translation>Salaa ja avaa yksityisavainten salaus käyttämällä salasanaa</translation>
     </message>
     <message>
-        <source>&amp;MultiSend</source>
-        <translation>&amp;MultiSend</translation>
-    </message>
-    <message>
-        <source>MultiSend Settings</source>
-        <translation>MultiSend asetukset</translation>
-    </message>
-    <message>
         <source>Open Wallet &amp;Configuration File</source>
         <translation>Avaa lompakko &amp;Konfiguraatiotiedosto</translation>
     </message>
@@ -740,21 +732,8 @@ Syötä salausavain laatikon keskelle. Paina salaa tuottaaksesi salatun yksityis
         <translation>Saapuva rahansiirto</translation>
     </message>
     <message>
-        <source>Sent MultiSend transaction</source>
-        <translation>Lähetetty MultiSend rahansiirto</translation>
-    </message>
-    <message>
-        <source>Active</source>
-        <translation>Aktiivinen</translation>
-    </message>
-    <message>
-        <source>Not Active</source>
-        <translation>Ei aktiivinen</translation>
-    </message>
-    <message>
-        <source>Staking is not active
- MultiSend: %1</source>
-        <translation>Panostus ei ole aktiivinen MultiSend: %1</translation>
+        <source>Staking is not active</source>
+        <translation>Panostus ei ole aktiivinen</translation>
     </message>
     </context>
 <context>
@@ -1005,114 +984,6 @@ Syötä salausavain laatikon keskelle. Paina salaa tuottaaksesi salatun yksityis
         <translation>Komento ei ole juuri nyt saatavilla</translation>
     </message>
     </context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <source>Add to MultiSend Vector</source>
-        <translation>Lisää MultiSend vektoriin</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Lisää</translation>
-    </message>
-    <message>
-        <source>Deactivate MultiSend</source>
-        <translation>Deaktivoi MultiSend</translation>
-    </message>
-    <message>
-        <source>Deactivate</source>
-        <translation>Deaktivoi</translation>
-    </message>
-    <message>
-        <source>Choose an address from the address book</source>
-        <translation>Valitse osoite osoitelistalta</translation>
-    </message>
-    <message>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <source>Percentage of stake to send</source>
-        <translation>Prosentti panoksesta, joka lähetetään</translation>
-    </message>
-    <message>
-        <source>Percentage:</source>
-        <translation>Prosentti:</translation>
-    </message>
-    <message>
-        <source>Address to send portion of stake to</source>
-        <translation>Osoite, johon osa panoksesta lähetetään</translation>
-    </message>
-    <message>
-        <source>Address:</source>
-        <translation>Osoite:</translation>
-    </message>
-    <message>
-        <source>Delete Address From MultiSend Vector</source>
-        <translation>Poista osoite MultiSend vektorista</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Poista</translation>
-    </message>
-    <message>
-        <source>Activate MultiSend</source>
-        <translation>Aktivoi MultiSend</translation>
-    </message>
-    <message>
-        <source>Activate</source>
-        <translation>Aktivoi</translation>
-    </message>
-    <message>
-        <source>View MultiSend Vector</source>
-        <translation>Näytä MultiSend vektori</translation>
-    </message>
-    <message>
-        <source>View MultiSend</source>
-        <translation>Näytä MultiSend</translation>
-    </message>
-    <message>
-        <source>Send For Stakes</source>
-        <translation>Lähetä panoksiin</translation>
-    </message>
-    <message>
-        <source>Send For Masternode Rewards</source>
-        <translation>Lähetä Masternode palkkioihin</translation>
-    </message>
-    <message>
-        <source>The entered address:
-</source>
-        <translation>Syötetty osoite:</translation>
-    </message>
-    <message>
-        <source> is invalid.
-Please check the address and try again.</source>
-        <translation>on invalidi. Ole hyvä ja tarkista osoite.</translation>
-    </message>
-    <message>
-        <source>The total amount of your MultiSend vector is over 100% of your stake reward
-</source>
-        <translation>MultiSend vektorisi kokonaismäärä on yli 100% panoksesi lohkopalkkiosta.</translation>
-    </message>
-    <message>
-        <source>Please Enter 1 - 100 for percent.</source>
-        <translation>Syötä 1 - 100 prosenttia</translation>
-    </message>
-    <message>
-        <source>MultiSend Vector
-</source>
-        <translation>MultiSend vektori</translation>
-    </message>
-    <message>
-        <source>Removed </source>
-        <translation>Poistettu</translation>
-    </message>
-    <message>
-        <source>Could not locate address
-</source>
-        <translation>Osoitetta ei löytynyt</translation>
-    </message>
-</context>
 <context>
     <name>ObfuscationConfig</name>
     <message>

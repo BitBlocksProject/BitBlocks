@@ -825,16 +825,6 @@
         <translation>Encriptar y desencriptar las llaves privadas usando una contraseña</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>&amp;MultiSend</source>
-        <translation>&amp;MultiEnvío</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>MultiSend Settings</source>
-        <translation>Configuración de MultiEnvío</translation>
-    </message>
-    <message>
         <location line="+13"/>
         <source>Open Wallet &amp;Configuration File</source>
         <translation>Abrir Fichero de &amp;Configuración del Monedero</translation>
@@ -976,11 +966,6 @@
         <translation>Transacción entrante</translation>
     </message>
     <message>
-        <location line="+0"/>
-        <source>Sent MultiSend transaction</source>
-        <translation>Transacción MultiEnvío emitida</translation>
-    </message>
-    <message>
         <location line="+1"/>
         <source>Date: %1
 Amount: %2
@@ -995,29 +980,13 @@ Dirección: %4
     </message>
     <message>
         <location line="+50"/>
-        <source>Staking is active
- MultiSend: %1</source>
-        <translation>La recompensa de participación está activa
-MultiEnvío: %1</translation>
+        <source>Staking is active</source>
+        <translation>La recompensa de participación está activa</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+4"/>
-        <source>Active</source>
-        <translation>Activo</translation>
-    </message>
-    <message>
-        <location line="-4"/>
-        <location line="+4"/>
-        <source>Not Active</source>
-        <translation>Inactivo</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Staking is not active
- MultiSend: %1</source>
-        <translation>Staking inactiva
-MultiEnvío: %1</translation>
+        <source>Staking is not active</source>
+        <translation>Staking inactiva</translation>
     </message>
     <message>
         <location line="+30"/>
@@ -1738,175 +1707,6 @@ MultiEnvío: %1</translation>
         <location line="+1"/>
         <source>Are you sure you want to start MISSING masternodes?</source>
         <translation>¿Estás seguro de querer arrancar los nodos maestros NO ENCONTRADOS?</translation>
-    </message>
-</context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <location filename="../forms/multisenddialog.ui" line="+17"/>
-        <source>MultiSend</source>
-        <translation>MultiEnvío</translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>Enter whole numbers 1 - 100</source>
-        <translation>Introduzca números enteros 1 - 100</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Enter % to Give (1-100)</source>
-        <translation>Introduzca % a Dar (1-100)</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Enter Address to Send to</source>
-        <translation>Introduzca Dirección a la cual Enviar</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>MultiSend allows you to automatically send up to 100% of your stake or masternode reward to a list of other BitBlocks addresses after it matures.
-To Add: enter percentage to give and BitBlocks address to add to the MultiSend vector.
-To Delete: Enter address to delete and press delete.
-MultiSend will not be activated unless you have clicked Activate</source>
-        <translation>MultiEnvío le permite enviar automáticamente hasta el 100% de recompensa de participación o de nodo maestro a una lista de otras direcciones BitBlocks después de su maduración.
-Para Añadir: introduzca porcentaje a enviar y las direcciones BitBlocks a añadir al vector MultiEnvío.
-Para Eliminar: Introduzca la dirección a eliminar y pulse la tecla delete.
-MultiEnvío no se activará a menos que haga usted click en Activar</translation>
-    </message>
-    <message>
-        <location line="+38"/>
-        <source>Add to MultiSend Vector</source>
-        <translation>Añadir al vector MultiSend</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Add</source>
-        <translation>Añadir</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Deactivate MultiSend</source>
-        <translation>Desactivar MultiEnvío</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Deactivate</source>
-        <translation>Desactivar</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Choose an address from the address book</source>
-        <translation>Seleccione una dirección de la libreta de direcciones</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>Alt+A</source>
-        <translation>Alt + A</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Percentage of stake to send</source>
-        <translation>Porcentaje de capital a enviar</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Percentage:</source>
-        <translation>Porcentaje:</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Address to send portion of stake to</source>
-        <translation>Dirección a enviar porción de la recompensa</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Address:</source>
-        <translation>Dirección:</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Delete Address From MultiSend Vector</source>
-        <translation>Borrar Dirección De Vector MultiEnvío</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Delete</source>
-        <translation>Borrar</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>Activate MultiSend</source>
-        <translation>Activar MultiEnvío</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Activate</source>
-        <translation>Activar</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>View MultiSend Vector</source>
-        <translation>Ver Vector MultiEnvío</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>View MultiSend</source>
-        <translation>Ver MultiEnvío</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Send For Stakes</source>
-        <translation>Enviar Para Participaciones</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Send For Masternode Rewards</source>
-        <translation>Enviar Para Recomensas De Nodos Maestros</translation>
-    </message>
-    <message>
-        <location filename="../multisenddialog.cpp" line="+92"/>
-        <source>The entered address:
-</source>
-        <translation>La dirección introducida:
-</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source> is invalid.
-Please check the address and try again.</source>
-        <translation>es inválida.
-Por favor compruebe la dirección e inténtelo de nuevo.</translation>
-    </message>
-    <message>
-        <location line="+11"/>
-        <source>The total amount of your MultiSend vector is over 100% of your stake reward
-</source>
-        <translation>La cantidad total de su vector MultiEnvío es superior al 100% de su recompensa
-</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Please Enter 1 - 100 for percent.</source>
-        <translation>Por favor Introduzca 1 - 100 por ciento.</translation>
-    </message>
-    <message>
-        <location line="+20"/>
-        <source>MultiSend Vector
-</source>
-        <translation>Vector MultiEnvío
-</translation>
-    </message>
-    <message>
-        <location line="+22"/>
-        <source>Removed </source>
-        <translation>Borrado</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Could not locate address
-</source>
-        <translation>No se pudo localizar la dirección
-</translation>
     </message>
 </context>
 <context>

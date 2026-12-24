@@ -651,14 +651,6 @@
         <translation>Encrypt and decrypt private keys using a passphrase</translation>
     </message>
     <message>
-        <source>&amp;MultiSend</source>
-        <translation>&amp;MultiSend</translation>
-    </message>
-    <message>
-        <source>MultiSend Settings</source>
-        <translation>MultiSend Settings</translation>
-    </message>
-    <message>
         <source>Open Wallet &amp;Configuration File</source>
         <translation>Open Wallet &amp;Configuration File</translation>
     </message>
@@ -771,10 +763,6 @@
         <translation>Incoming transaction</translation>
     </message>
     <message>
-        <source>Sent MultiSend transaction</source>
-        <translation>Sent MultiSend transaction</translation>
-    </message>
-    <message>
         <source>Date: %1
 Amount: %2
 Type: %3
@@ -787,24 +775,12 @@ Address: %4
 </translation>
     </message>
     <message>
-        <source>Staking is active
- MultiSend: %1</source>
-        <translation>Staking is active
- MultiSend: %1</translation>
+        <source>Staking is active</source>
+        <translation>Staking is active</translation>
     </message>
     <message>
-        <source>Active</source>
-        <translation>Active</translation>
-    </message>
-    <message>
-        <source>Not Active</source>
-        <translation>Not Active</translation>
-    </message>
-    <message>
-        <source>Staking is not active
- MultiSend: %1</source>
-        <translation>Staking is not active
- MultiSend: %1</translation>
+        <source>Staking is not active</source>
+        <translation>Staking is not active</translation>
     </message>
     <message>
         <source>Wallet is &lt;b&gt;encrypted&lt;/b&gt; and currently &lt;b&gt;unlocked&lt;/b&gt;</source>
@@ -1381,145 +1357,6 @@ Address: %4
     <message>
         <source>Are you sure you want to start MISSING masternodes?</source>
         <translation>Are you sure you want to start MISSING masternodes?</translation>
-    </message>
-</context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <source>MultiSend</source>
-        <translation>MultiSend</translation>
-    </message>
-    <message>
-        <source>Enter whole numbers 1 - 100</source>
-        <translation>Enter whole numbers 1 - 100</translation>
-    </message>
-    <message>
-        <source>Enter % to Give (1-100)</source>
-        <translation>Enter % to Give (1-100)</translation>
-    </message>
-    <message>
-        <source>Enter Address to Send to</source>
-        <translation>Enter Address to Send to</translation>
-    </message>
-    <message>
-        <source>MultiSend allows you to automatically send up to 100% of your stake or masternode reward to a list of other BitBlocks addresses after it matures.
-To Add: enter percentage to give and BitBlocks address to add to the MultiSend vector.
-To Delete: Enter address to delete and press delete.
-MultiSend will not be activated unless you have clicked Activate</source>
-        <translation>MultiSend allows you to automatically send up to 100% of your stake or masternode reward to a list of other BitBlocks addresses after it matures.
-To Add: enter percentage to give and BitBlocks address to add to the MultiSend vector.
-To Delete: Enter address to delete and press delete.
-MultiSend will not be activated unless you have clicked Activate</translation>
-    </message>
-    <message>
-        <source>Add to MultiSend Vector</source>
-        <translation>Add to MultiSend Vector</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Add</translation>
-    </message>
-    <message>
-        <source>Deactivate MultiSend</source>
-        <translation>Deactivate MultiSend</translation>
-    </message>
-    <message>
-        <source>Deactivate</source>
-        <translation>Deactivate</translation>
-    </message>
-    <message>
-        <source>Choose an address from the address book</source>
-        <translation>Choose an address from the address book</translation>
-    </message>
-    <message>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <source>Percentage of stake to send</source>
-        <translation>Percentage of stake to send</translation>
-    </message>
-    <message>
-        <source>Percentage:</source>
-        <translation>Percentage:</translation>
-    </message>
-    <message>
-        <source>Address to send portion of stake to</source>
-        <translation>Address to send portion of stake to</translation>
-    </message>
-    <message>
-        <source>Address:</source>
-        <translation>Address:</translation>
-    </message>
-    <message>
-        <source>Delete Address From MultiSend Vector</source>
-        <translation>Delete Address From MultiSend Vector</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Delete</translation>
-    </message>
-    <message>
-        <source>Activate MultiSend</source>
-        <translation>Activate MultiSend</translation>
-    </message>
-    <message>
-        <source>Activate</source>
-        <translation>Activate</translation>
-    </message>
-    <message>
-        <source>View MultiSend Vector</source>
-        <translation>View MultiSend Vector</translation>
-    </message>
-    <message>
-        <source>View MultiSend</source>
-        <translation>View MultiSend</translation>
-    </message>
-    <message>
-        <source>Send For Stakes</source>
-        <translation>Send For Stakes</translation>
-    </message>
-    <message>
-        <source>Send For Masternode Rewards</source>
-        <translation>Send For Masternode Rewards</translation>
-    </message>
-    <message>
-        <source>The entered address:
-</source>
-        <translation>The entered address:
-</translation>
-    </message>
-    <message>
-        <source> is invalid.
-Please check the address and try again.</source>
-        <translation> is invalid.
-Please check the address and try again.</translation>
-    </message>
-    <message>
-        <source>The total amount of your MultiSend vector is over 100% of your stake reward
-</source>
-        <translation>The total amount of your MultiSend vector is over 100% of your stake reward
-</translation>
-    </message>
-    <message>
-        <source>Please Enter 1 - 100 for percent.</source>
-        <translation>Please Enter 1 - 100 for percent.</translation>
-    </message>
-    <message>
-        <source>MultiSend Vector
-</source>
-        <translation>MultiSend Vector
-</translation>
-    </message>
-    <message>
-        <source>Removed </source>
-        <translation>Removed </translation>
-    </message>
-    <message>
-        <source>Could not locate address
-</source>
-        <translation>Could not locate address
-</translation>
     </message>
 </context>
 <context>

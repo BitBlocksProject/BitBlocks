@@ -631,14 +631,6 @@
         <translation>使用密碼對私鑰加密解密</translation>
     </message>
     <message>
-        <source>&amp;MultiSend</source>
-        <translation>&amp;多重發送</translation>
-    </message>
-    <message>
-        <source>MultiSend Settings</source>
-        <translation>多重發送設定</translation>
-    </message>
-    <message>
         <source>Open Wallet &amp;Configuration File</source>
         <translation>&amp;打開錢包設定檔</translation>
     </message>
@@ -713,17 +705,6 @@
     <message>
         <source>Address</source>
         <translation>位址</translation>
-    </message>
-    </context>
-<context>
-    <name>MultiSendDialog</name>
-    <message>
-        <source>Alt+A</source>
-        <translation>Alt+A</translation>
-    </message>
-    <message>
-        <source>Address:</source>
-        <translation>位址:</translation>
     </message>
     </context>
 <context>

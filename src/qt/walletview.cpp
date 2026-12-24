@@ -12,7 +12,6 @@
 #include "clientmodel.h"
 #include "guiutil.h"
 #include "masternodeconfig.h"
-#include "multisenddialog.h"
 #include "optionsmodel.h"
 #include "overviewpage.h"
 #include "receivecoinsdialog.h"
@@ -261,13 +260,6 @@ void WalletView::gotoBip38Tool()
     //bip38ToolDialog->setAttribute(Qt::WA_DeleteOnClose);
     bip38ToolDialog->setModel(walletModel);
     bip38ToolDialog->showTab_ENC(true);
-}
-
-void WalletView::gotoMultiSendDialog()
-{
-    MultiSendDialog* multiSendDialog = new MultiSendDialog(this);
-    multiSendDialog->setModel(walletModel);
-    multiSendDialog->show();
 }
 
 bool WalletView::handlePaymentRequest(const SendCoinsRecipient& recipient)

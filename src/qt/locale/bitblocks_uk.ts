@@ -236,9 +236,6 @@
     </message>
     </context>
 <context>
-    <name>MultiSendDialog</name>
-    </context>
-<context>
     <name>ObfuscationConfig</name>
     </context>
 <context>

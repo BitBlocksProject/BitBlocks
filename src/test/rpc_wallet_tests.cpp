@@ -21,6 +21,32 @@ extern CWallet* pwalletMain;
 
 BOOST_AUTO_TEST_SUITE(rpc_wallet_tests)
 
+BOOST_AUTO_TEST_CASE(legacy_multisend_settings)
+{
+    // A wallet saved with automatic payouts enabled must still load. Leave
+    // legacy records alone and keep manual multi-recipient sends available.
+    struct LegacyWalletDB : CWalletDB {
+        LegacyWalletDB() : CWalletDB("legacy.dat", "cr+") {}
+        using CDB::Read;
+        using CDB::Write;
+    } db;
+    CWallet wallet("legacy.dat");
+    const auto settings = make_pair(make_pair(true, true), 123);
+    const string address = CBitcoinAddress(CKeyID(uint160(1))).ToString();
+    BOOST_REQUIRE(db.Write(make_pair(string("multisend"), 0U), make_pair(address, 10)));
+    BOOST_REQUIRE(db.Write(string("msettingsv2"), settings));
+    BOOST_REQUIRE(db.Write(make_pair(string("mdisabled"), 0U), address));
+    BOOST_REQUIRE(db.WriteStakeSplitThreshold(2345));
+
+    BOOST_REQUIRE(db.LoadWallet(&wallet) == DB_LOAD_OK);
+    BOOST_CHECK_EQUAL(wallet.nStakeSplitThreshold, 2345U);
+    pair<pair<bool, bool>, int> saved;
+    BOOST_REQUIRE(db.Read(string("msettingsv2"), saved));
+    BOOST_CHECK(saved == settings);
+    BOOST_CHECK(tableRPC["multisend"] == NULL);
+    BOOST_CHECK(tableRPC["sendmany"] != NULL);
+}
+
 BOOST_AUTO_TEST_CASE(rpc_addmultisig)
 {
     LOCK(pwalletMain->cs_wallet);
